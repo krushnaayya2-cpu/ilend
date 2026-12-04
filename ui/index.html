@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Ilend</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div id="island" class="island state-idle">
+      <header id="pill" class="pill">
+        <div id="robot" class="robot-slot" title="Drag me onto any window to ask about it"></div>
+        <div class="status">
+          <div id="status-main" class="status-main">Starting…</div>
+          <div id="status-sub" class="status-sub"></div>
+        </div>
+        <div class="pill-right">
+          <span id="timer" class="timer"></span>
+          <span id="badge" class="badge" hidden></span>
+        </div>
+      </header>
+
+      <section id="panel" class="panel">
+        <div id="approvals" class="approvals"></div>
+
+        <nav class="tabs">
+          <button data-tab="activity" class="tab active">Activity</button>
+          <button data-tab="ask" class="tab">Ask</button>
+          <button data-tab="settings" class="tab">Settings</button>
+          <button id="pin" class="pin" title="Keep open">◇</button>
+        </nav>
+
+        <div id="tab-activity" class="tab-body active">
+          <ul id="feed" class="feed"></ul>
+          <div id="feed-empty" class="empty">
+            Nothing yet. Start Claude Code or Codex and Pip will show what it is doing here.
+          </div>
+        </div>
+
+        <div id="tab-ask" class="tab-body">
+          <div id="ask-empty" class="empty">
+            Drag Pip out of the bar and drop it on any window. Pip takes a screenshot of that window and you can ask about it.
+            <button id="ask-timer" class="btn ghost">Or: capture the window under the mouse in 3 s</button>
+          </div>
+          <div id="ask-box" class="ask" hidden>
+            <div class="shot">
+              <img id="shot" alt="Screenshot" />
+              <div id="shot-title" class="shot-title"></div>
+            </div>
+            <form id="ask-form" class="ask-form">
+              <input id="question" placeholder="What do you want to know about this window?" autocomplete="off" />
+              <button class="btn primary" type="submit">Ask</button>
+            </form>
+            <div id="answer" class="answer"></div>
+          </div>
+        </div>
+
+        <div id="tab-settings" class="tab-body">
+          <div class="row hooks">
+            <div>
+              <div class="label">Claude Code</div>
+              <div id="hk-claude" class="muted">checking…</div>
+            </div>
+            <div>
+              <div class="label">Codex</div>
+              <div id="hk-codex" class="muted">checking…</div>
+            </div>
+            <button id="hk-install" class="btn primary">Connect</button>
+            <button id="hk-remove" class="btn ghost">Disconnect</button>
+          </div>
+          <label class="row"><input type="checkbox" id="s-sound" /> Chime when done or when a decision is needed</label>
+          <label class="row"><input type="checkbox" id="s-notifications" /> Windows notifications</label>
+          <label class="row"><input type="checkbox" id="s-glow" /> Coloured glow for each state</label>
+          <label class="row">Ask with
+            <select id="s-provider">
+              <option value="claude">Claude Code (claude -p)</option>
+              <option value="codex">Codex (codex exec)</option>
+            </select>
+          </label>
+          <label class="row">Approvals wait
+            <input type="number" id="s-timeout" min="10" max="580" step="10" /> s, then fall back to the terminal
+          </label>
+          <div class="row">
+            <button id="test-done" class="btn ghost">Test “done”</button>
+            <button id="test-wait" class="btn ghost">Test “needs you”</button>
+          </div>
+        </div>
+      </section>
+    </div>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
