@@ -1,0 +1,125 @@
+/* Bit's looks and moods. */
+.bit-wrap {
+  --bit-size: 30px;
+  position: relative;
+  width: var(--bit-size);
+  height: var(--bit-size);
+  flex: none;
+  cursor: pointer;
+}
+.bit { width: 100%; height: 100%; overflow: visible; display: block; }
+.bit * { transform-box: fill-box; transform-origin: center; }
+.bit-body { transform-origin: 50% 90%; }
+
+/* mood colour */
+.bit { --c: var(--mood-idle); --gx: 0px; --gy: 0px; --lid: 1; }
+.mood-thinking { --c: var(--mood-thinking); }
+.mood-reading { --c: var(--mood-reading); }
+.mood-editing { --c: var(--mood-editing); }
+.mood-running { --c: var(--mood-running); }
+.mood-browsing { --c: var(--mood-browsing); }
+.mood-helper { --c: var(--mood-helper); }
+.mood-waiting { --c: var(--mood-waiting); }
+.mood-done { --c: var(--mood-done); }
+.mood-error { --c: var(--mood-error); }
+.mood-denied { --c: var(--mood-denied); }
+
+/* everything that follows the mood colour fades between them */
+.bit-pupil, .bit-light, .bit-ear, .bit-mouth, .bit-happy, .bit-x line {
+  transition: fill .35s ease, stroke .35s ease, opacity .25s ease;
+}
+
+/* eyes: gaze (spring), lid height per mood, glow */
+.bit-eyes {
+  transform: translate(var(--gx), var(--gy));
+  transition: transform .45s cubic-bezier(.34, 1.56, .64, 1);
+  filter: drop-shadow(0 0 1.6px var(--c));
+}
+.bit-lid { transform: scaleY(var(--lid)); transition: transform .3s cubic-bezier(.34, 1.4, .64, 1); }
+.bit-happy, .bit-x { opacity: 0; }
+.bit-cheek { fill: #ff8fb1; opacity: 0; transition: opacity .3s ease; }
+.bit-mouth { opacity: .75; transition: d .3s ease, opacity .3s ease; }
+.bit-spin, .bit-sparkle, .bit-z { opacity: 0; }
+.bit-z { font: 700 7px var(--font); fill: var(--island-muted); }
+
+/* idle: sleepy, breathing */
+.mood-idle { --lid: .45; }
+.mood-idle .bit-body { animation: bit-breathe 5s ease-in-out infinite; }
+.mood-idle .bit-light { animation: bit-pulse 5s ease-in-out infinite; opacity: .55; }
+.mood-idle .bit-mouth { opacity: .4; }
+.sleepy .bit-z { animation: bit-z 3.2s ease-out infinite; }
+
+/* thinking: looks up, squints, sparkle orbits the antenna */
+.mood-thinking { --lid: .78; }
+.mood-thinking .bit-eyes { transform: translate(1.6px, -1.9px); }
+.mood-thinking .bit-sparkle { opacity: 1; transform-box: view-box; transform-origin: 24px 3.4px;
+  animation: bit-orbit 2.4s linear infinite; }
+.mood-thinking .bit-mouth { d: path("M22 31 Q24 31.2 26 31"); }
+
+/* reading / searching / browsing: eyes scan along lines */
+.mood-reading .bit-scan, .mood-browsing .bit-scan { animation: bit-scan 1.6s ease-in-out infinite; }
+.mood-browsing .bit-scan { animation-duration: 2.4s; }
+
+/* editing: focused, typing bounce */
+.mood-editing { --lid: .68; }
+.mood-editing .bit-body { animation: bit-type .5s ease-in-out infinite; }
+
+/* running: wide eyes, spinner ring */
+.mood-running { --lid: 1.14; }
+.mood-running .bit-spin { opacity: 1; transform-box: view-box; transform-origin: 24px 3.4px;
+  animation: bit-rotate 1s linear infinite; }
+.mood-running .bit-light { animation: bit-pulse .7s ease-in-out infinite; }
+.mood-running .bit-mouth { d: path("M22.2 30.6 Q24 32 25.8 30.6"); }
+
+/* helper: looks from side to side */
+.mood-helper .bit-scan { animation: bit-sides 3s ease-in-out infinite; }
+
+/* waiting for you: big eyes look down at the buttons, head tilted, steady glow */
+.mood-waiting { --lid: 1.1; }
+.mood-waiting .bit-eyes { transform: translate(0, 1.9px); }
+.mood-waiting .bit-face { transform: rotate(-6deg); transition: transform .4s cubic-bezier(.34,1.56,.64,1); }
+.mood-waiting .bit-light { animation: bit-glow 1.6s ease-in-out infinite; }
+.mood-waiting .bit-mouth { d: path("M22.4 30.8 Q24 30.8 25.6 30.8"); }
+
+/* done: happy ^ ^ eyes, cheeks */
+.mood-done .bit-lid, .happy .bit-lid { opacity: 0; }
+.mood-done .bit-happy, .happy .bit-happy { opacity: 1; }
+.mood-done .bit-cheek, .hover .bit-cheek, .happy .bit-cheek { opacity: .7; }
+.mood-done .bit-mouth, .hover .bit-mouth, .happy .bit-mouth { d: path("M20.6 30 Q24 34 27.4 30"); opacity: 1; }
+.mood-done .bit-light { animation: bit-flash .9s ease-out 1; }
+
+/* error: x x eyes, frown */
+.mood-error .bit-lid { opacity: 0; }
+.mood-error .bit-x { opacity: 1; }
+.mood-error .bit-mouth { d: path("M21.4 32 Q24 29.8 26.6 32"); opacity: 1; }
+.mood-error .bit-light { animation: bit-flash .9s ease-out 2; }
+
+/* denied: calm, eyes half closed for a moment */
+.mood-denied { --lid: .55; }
+
+/* hover: look at you and smile (eyes follow the cursor from JS) */
+.hover .bit-lid { --lid: 1.05; }
+
+/* confetti for "done" */
+.bit-confetti {
+  position: absolute; left: 50%; top: 40%; width: 4px; height: 6px; border-radius: 1.5px;
+  pointer-events: none; z-index: 3;
+}
+
+/* reduce motion: keep moods and colours, drop the movement */
+.calm .bit *, .calm .bit { animation: none !important; }
+.paused .bit * { animation-play-state: paused !important; }
+
+@keyframes bit-breathe { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(.7px); } }
+@keyframes bit-pulse { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
+@keyframes bit-glow { 0%, 100% { opacity: .75; filter: drop-shadow(0 0 0 var(--c)); }
+  50% { opacity: 1; filter: drop-shadow(0 0 3px var(--c)); } }
+@keyframes bit-flash { 0% { filter: drop-shadow(0 0 6px var(--c)); transform: scale(1.5); } 100% { filter: none; transform: scale(1); } }
+@keyframes bit-scan { 0%, 100% { transform: translateX(-2.4px); } 45% { transform: translateX(2.4px); }
+  50% { transform: translate(2.4px, .6px); } 95% { transform: translate(-2.4px, .6px); } }
+@keyframes bit-sides { 0%, 100% { transform: translateX(-2.2px); } 50% { transform: translateX(2.2px); } }
+@keyframes bit-type { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(.8px); } }
+@keyframes bit-rotate { to { transform: rotate(360deg); } }
+@keyframes bit-orbit { from { transform: rotate(0); } to { transform: rotate(360deg); } }
+@keyframes bit-z { 0% { opacity: 0; transform: translate(0, 2px) scale(.6); } 30% { opacity: 1; }
+  100% { opacity: 0; transform: translate(4px, -8px) scale(1.2); } }

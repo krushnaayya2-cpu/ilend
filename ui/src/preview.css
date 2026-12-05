@@ -1,0 +1,18 @@
+body.preview { overflow: auto; background: radial-gradient(1200px 600px at 50% -10%, #2a3150, #0d1018 60%); min-height: 100vh;
+  padding: 24px 16px 48px; box-sizing: border-box; user-select: auto; }
+.preview header { max-width: 980px; margin: 0 auto 18px; }
+.preview h1 { margin: 0; font-size: 26px; }
+.preview h2 { font-size: 15px; margin: 0 0 10px; color: var(--island-muted); text-transform: uppercase; letter-spacing: .08em; }
+.preview header p { color: var(--island-muted); margin: 4px 0 0; }
+.grid { max-width: 980px; margin: 0 auto 28px; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+.card { background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.08); border-radius: 16px; padding: 16px 10px 12px;
+  display: grid; justify-items: center; gap: 10px; }
+.card span { font-size: 12.5px; color: var(--island-muted); }
+.stage { max-width: 980px; margin: 0 auto; }
+.controls { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.controls button { border: 1px solid rgba(255,255,255,.14); background: rgba(255,255,255,.06); color: var(--island-text);
+  border-radius: 999px; padding: 6px 12px; font: 12.5px var(--font); cursor: pointer; }
+.controls button:hover { border-color: var(--mood-reading); }
+.desk { border-radius: 18px; min-height: 420px; padding-top: 10px; display: flex; justify-content: center;
+  background: linear-gradient(160deg, #3b4a7a, #6e4f8c 55%, #c97b7b); }
+.desk #island-host { display: flex; justify-content: center; padding-top: 8px; }

@@ -1,0 +1,38 @@
+/* AgentBar theme: every colour lives here. */
+:root {
+  --island-bg: rgba(14, 16, 24, 0.74);
+  --island-border: rgba(255, 255, 255, 0.10);
+  --island-text: #eef1f8;
+  --island-muted: #9aa3b8;
+  --island-row: rgba(255, 255, 255, 0.05);
+  --bit-head-top: #f2f5fb;
+  --bit-head-bottom: #b7c0d6;
+
+  --mood-idle: #8f9bb8;
+  --mood-thinking: #b69cff;
+  --mood-reading: #6cb6ff;
+  --mood-editing: #3fd8c2;
+  --mood-running: #ffb84d;
+  --mood-browsing: #5fd1ff;
+  --mood-helper: #ff8fd0;
+  --mood-waiting: #ffd84d;
+  --mood-done: #5ee08a;
+  --mood-error: #ff6b6b;
+  --mood-denied: #a7afc2;
+
+  --allow: #2fbf71;
+  --deny: #e2555a;
+  --font: "Segoe UI Variable Text", "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
+}
+
+@media (prefers-color-scheme: light) {
+  :root[data-theme="system"] {
+    --island-bg: rgba(250, 251, 255, 0.80);
+    --island-border: rgba(20, 30, 60, 0.12);
+    --island-text: #161a26;
+    --island-muted: #5d6579;
+    --island-row: rgba(20, 30, 60, 0.05);
+    --bit-head-top: #ffffff;
+    --bit-head-bottom: #c9d0e0;
+  }
+}

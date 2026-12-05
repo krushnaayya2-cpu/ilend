@@ -1,0 +1,102 @@
+/* The island: dark glass pill with a glowing edge in Bit's mood colour. */
+html, body { margin: 0; background: transparent; overflow: hidden; }
+[hidden] { display: none !important; }
+body { font: 13px/1.3 var(--font); color: var(--island-text); -webkit-font-smoothing: antialiased; user-select: none; }
+#app { display: flex; justify-content: center; padding-top: 18px; }
+
+.island {
+  --w: 300px; --h: 44px; --c: var(--mood-idle);
+  position: relative;
+  width: var(--w);
+  height: var(--h);
+  border-radius: 22px;
+  background: var(--island-bg);
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .35), 0 0 0 1px var(--island-border) inset,
+              0 0 22px color-mix(in srgb, var(--c) 28%, transparent);
+  transition: width .32s cubic-bezier(.34, 1.25, .64, 1), height .32s cubic-bezier(.34, 1.25, .64, 1),
+              border-radius .32s ease, box-shadow .4s ease;
+  overflow: hidden;
+}
+.island.expanded { border-radius: 24px; }
+.island[data-mood="thinking"] { --c: var(--mood-thinking); }
+.island[data-mood="reading"] { --c: var(--mood-reading); }
+.island[data-mood="editing"] { --c: var(--mood-editing); }
+.island[data-mood="running"] { --c: var(--mood-running); }
+.island[data-mood="browsing"] { --c: var(--mood-browsing); }
+.island[data-mood="helper"] { --c: var(--mood-helper); }
+.island[data-mood="waiting"] { --c: var(--mood-waiting); }
+.island[data-mood="done"] { --c: var(--mood-done); }
+.island[data-mood="error"] { --c: var(--mood-error); }
+.island[data-mood="denied"] { --c: var(--mood-denied); }
+
+/* gradient edge that glows in the mood colour */
+.glow {
+  position: absolute; inset: 0; border-radius: inherit; padding: 1.2px; pointer-events: none;
+  background: linear-gradient(120deg, color-mix(in srgb, var(--c) 85%, white 0%), transparent 38%,
+              transparent 62%, color-mix(in srgb, var(--c) 70%, transparent));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+  opacity: .9; transition: background .4s ease;
+}
+.island.asking .glow { animation: edge-pulse 1.6s ease-in-out infinite; }
+@keyframes edge-pulse { 50% { opacity: .45; } }
+
+.main { display: flex; align-items: center; gap: 10px; height: 44px; padding: 0 14px 0 9px; cursor: grab; }
+.line { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; }
+.text { display: inline-block; font-weight: 600; letter-spacing: .01em; }
+.text.thinking::after { content: "…"; animation: dots 1.2s steps(4) infinite; display: inline-block; width: 1em; overflow: hidden; vertical-align: bottom; }
+@keyframes dots { from { width: 0; } to { width: 1em; } }
+.text.ticker { animation: ticker 6s ease-in-out infinite alternate; }
+@keyframes ticker { 0%, 15% { transform: translateX(0); } 85%, 100% { transform: translateX(calc(-100% + 200px)); } }
+.badge { min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px; font-size: 11px; font-weight: 700;
+  display: grid; place-items: center; background: color-mix(in srgb, var(--c) 30%, transparent); color: var(--island-text); }
+
+.more { padding: 0 14px 12px; opacity: 0; transform: translateY(-6px); transition: opacity .2s ease, transform .3s ease; }
+.expanded .more { opacity: 1; transform: none; transition-delay: .08s; }
+.meta { font-size: 11px; color: var(--island-muted); text-transform: uppercase; letter-spacing: .08em; font-size: 10px; margin: -4px 0 8px 40px; }
+.meta .dot { margin: 0 6px; }
+
+.perm { border-radius: 14px; padding: 10px 12px; margin-bottom: 10px;
+  background: color-mix(in srgb, var(--mood-waiting) 12%, transparent); border: 1px solid color-mix(in srgb, var(--mood-waiting) 35%, transparent); }
+.perm-title { font-size: 10px; color: var(--island-muted); text-transform: uppercase; letter-spacing: .08em; }
+.perm-summary { font-weight: 600; margin: 2px 0 4px; word-break: break-word; }
+.perm-full { max-height: 90px; overflow: auto; margin: 4px 0; padding: 6px 8px; border-radius: 8px; font: 11.5px/1.4 Consolas, monospace;
+  background: rgba(0, 0, 0, .25); white-space: pre-wrap; word-break: break-all; user-select: text; }
+.link { background: none; border: 0; color: var(--island-muted); font: inherit; font-size: 11px; padding: 0; cursor: pointer; text-decoration: underline; }
+.perm-buttons { display: flex; gap: 6px; margin-top: 8px; }
+.perm-buttons button { flex: 1; border: 0; border-radius: 10px; padding: 7px 8px; font: 600 12.5px var(--font); cursor: pointer;
+  color: #fff; transition: transform .12s ease, filter .12s ease; }
+.perm-buttons button:hover { filter: brightness(1.1); }
+.perm-buttons button:active { transform: scale(.96); }
+.perm-buttons .allow { background: var(--allow); }
+.perm-buttons .deny { background: var(--deny); }
+.perm-buttons .terminal { background: var(--island-row); color: var(--island-text); flex: .8; }
+kbd { font: 10px var(--font); opacity: .7; margin-left: 3px; }
+.perm-timer { height: 3px; border-radius: 2px; margin-top: 8px; background: var(--island-row); overflow: hidden; }
+.perm-timer i { display: block; height: 100%; background: var(--mood-waiting); transform-origin: left; }
+
+.steps { list-style: none; margin: 0; padding: 0; }
+.steps li { display: grid; grid-template-columns: 22px 1fr auto; gap: 6px; align-items: center; padding: 5px 6px;
+  border-radius: 9px; font-size: 12.5px; }
+.steps li:first-child { background: var(--island-row); }
+.steps .icon { text-align: center; }
+.steps .what { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.steps .when { color: var(--island-muted); font-size: 11px; font-variant-numeric: tabular-nums; }
+.steps li.failed .what { color: var(--mood-error); }
+.steps .empty { display: block; color: var(--island-muted); text-align: center; padding: 10px; }
+
+.others { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--island-border); display: grid; gap: 4px; }
+.other { display: grid; grid-template-columns: 22px auto 1fr; gap: 8px; align-items: center; font-size: 12px; }
+.other .proj { font-weight: 600; }
+.other .what { color: var(--island-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.bubble { position: absolute; left: 50%; top: 48px; transform: translateX(-50%); padding: 5px 10px; border-radius: 10px;
+  background: var(--island-text); color: #10131a; font-size: 12px; font-weight: 600; white-space: nowrap; z-index: 5; }
+.collapsed .bubble { top: auto; bottom: -30px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .island, .more { transition-duration: .01s !important; }
+  .text.ticker, .island.asking .glow { animation: none; }
+}
