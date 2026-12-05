@@ -5,8 +5,8 @@
   "build": {
     "frontendDist": "../ui/dist",
     "devUrl": "http://localhost:1420",
-    "beforeDevCommand": "node scripts/prepare-hook.mjs && npm --prefix ui run dev",
-    "beforeBuildCommand": "node scripts/prepare-hook.mjs --release && npm --prefix ui run build"
+    "beforeDevCommand": "node ../scripts/prepare-hook.mjs && npm run dev",
+    "beforeBuildCommand": "node ../scripts/prepare-hook.mjs --release && npm run build"
   },
   "app": {
     "withGlobalTauri": false,
