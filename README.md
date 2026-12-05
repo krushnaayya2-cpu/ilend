@@ -62,8 +62,8 @@ You can drag the island left or right; it remembers where you put it.
 You need Rust (https://rustup.rs) and Node.js LTS.
 
 ```powershell
-git clone https://github.com/krushnaayya2-cpu/AgentBar
-cd AgentBar
+git clone https://github.com/krushnaayya2-cpu/ilend
+cd ilend
 npm ci --prefix ui
 ui\node_modules\.bin\tauri dev      # run it
 ui\node_modules\.bin\tauri build    # make the installer (target\release\bundle)
