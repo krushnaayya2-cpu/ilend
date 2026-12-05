@@ -37,13 +37,19 @@ the terminal.
 
 ## Install
 
-1. Download the installer from the latest CI run: **Actions → CI → AgentBar-Windows-installer**.
-   (A release page will come later.)
-2. Run `AgentBar_x.y.z_x64-setup.exe`. It installs for your user only, so no admin rights
-   are needed.
-3. On first start, AgentBar offers to **connect to Claude Code** and shows the hooks it will
-   add. Click **Connect**.
-4. Start, or restart, Claude Code. The island appears at the top of the screen.
+1. Download **AgentBar-Setup.exe** and **double-click it**. That's all: it installs for your
+   user only (no admin rights) and starts AgentBar. It also starts with Windows from then on,
+   which you can switch off in the tray menu.
+   - Windows may say "Windows protected your PC", because the app isn't code-signed yet.
+     Click **More info → Run anyway**.
+2. AgentBar asks once to **connect to Claude Code** and shows the hooks it will add.
+   Click **Connect**, then restart Claude Code.
+
+To uninstall, go to **Settings → Apps → AgentBar → Uninstall**. This also takes AgentBar's
+hooks out of Claude Code's settings.
+
+The installer is built by CI: **Actions → CI → "AgentBar-Setup (one click)"**. The usual
+setup wizard and an .msi are there too, as **AgentBar-Windows-installer**.
 
 Everything else is in the tray icon menu:
 - show or hide the island

@@ -298,6 +298,11 @@ fn sync_menu(app: &AppHandle, shared: &Shared) {
 // --- start ----------------------------------------------------------------------------------------
 
 pub fn run() {
+    // The uninstaller runs `AgentBar.exe --remove-hooks` so nothing is left in Claude Code's settings.
+    if std::env::args().any(|a| a == "--remove-hooks") {
+        hooks::remove_silently();
+        return;
+    }
     tauri::Builder::default()
         .plugin(tauri_plugin_single_instance::init(|app, _args, _cwd| {
             // a second start: just make sure the island can be seen
@@ -354,9 +359,16 @@ pub fn run() {
             let shared = app.state::<Shared>();
             write_bridge(&shared);
             log(&format!("AgentBar started on 127.0.0.1:{port}"));
+            let first_run = !settings.offered_hooks;
+            if first_run && cfg!(not(debug_assertions)) {
+                // a tray app is most useful when it's always there; switch it off in the tray menu
+                if let Err(e) = handle.autolaunch().enable() {
+                    log(&format!("autostart: {e}"));
+                }
+            }
             build_tray(&handle)?;
             update_visibility(&handle, &shared);
-            if !settings.offered_hooks && !hooks::installed() {
+            if first_run && !hooks::installed() {
                 shared.settings.lock().unwrap().offered_hooks = true;
                 shared.settings.lock().unwrap().save();
                 let h = handle.clone();

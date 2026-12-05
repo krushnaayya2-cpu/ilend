@@ -86,3 +86,17 @@ pub fn change(app: &AppHandle, install: bool) {
         Err(e) => tell(app, title, &format!("Couldn't save the settings:\n{e}"), MessageDialogKind::Error),
     }
 }
+
+/// Take AgentBar's hooks out without asking (the user is uninstalling AgentBar).
+pub fn remove_silently() {
+    let Some(path) = claude::claude_settings_path() else { return };
+    let Ok(before) = claude::read_settings(&path) else { return };
+    let after = remove_hooks(&before);
+    if after != before {
+        match claude::write_settings(&path, &after) {
+            Ok(_) => log("hooks removed by the uninstaller"),
+            Err(e) => log(&format!("uninstall: couldn't remove hooks: {e}")),
+        }
+    }
+    agentbar_core::bridge::remove(&agentbar_core::bridge::bridge_path());
+}

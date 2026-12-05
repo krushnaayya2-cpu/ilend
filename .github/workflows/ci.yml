@@ -54,6 +54,20 @@ jobs:
           npm ci --prefix ui
           ui/node_modules/.bin/tauri build
         shell: bash
+      - name: One-click installer
+        shell: bash
+        run: |
+          MAKENSIS="$(command -v makensis || true)"
+          [ -n "$MAKENSIS" ] || MAKENSIS="/c/Program Files (x86)/NSIS/makensis.exe"
+          if [ ! -x "$MAKENSIS" ]; then choco install nsis -y --no-progress; MAKENSIS="/c/Program Files (x86)/NSIS/makensis.exe"; fi
+          cd installer
+          "$MAKENSIS" -V2 '-DAPP_EXE=..\target\release\agentbar.exe' \
+            '-DHOOK_EXE=..\src-tauri\binaries\agentbar-hook-x86_64-pc-windows-msvc.exe' AgentBar.nsi
+          ls -la AgentBar-Setup.exe
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AgentBar-Setup (one click)
+          path: installer/AgentBar-Setup.exe
       - uses: actions/upload-artifact@v4
         with:
           name: AgentBar-Windows-installer
