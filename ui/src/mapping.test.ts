@@ -110,6 +110,8 @@ describe("permission requests", () => {
   it("non-command requests show the file or JSON", () => {
     expect(permissionDetail("Write", { file_path: "/p/.env" }).full).toBe("/p/.env");
     expect(permissionDetail("mcp__x__y", { a: 1 }).full).toContain('"a": 1');
+    expect(permissionDetail("Edit", { file_path: "/p/cart.ts" }).summary).toBe("Edit cart.ts");
+    expect(permissionDetail("Read", { file_path: "/p/a.md" }).summary).toBe("Read a.md");
   });
 });
 

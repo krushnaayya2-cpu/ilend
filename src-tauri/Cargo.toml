@@ -1,0 +1,26 @@
+[package]
+name = "agentbar"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "A floating island at the top of your screen that shows what Claude Code is doing."
+
+[lib]
+name = "agentbar_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+agentbar-core = { path = "../crates/agentbar-core" }
+agentbar-server = { path = "../crates/agentbar-server" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tauri = { version = "2", features = ["tray-icon", "image-png"] }
+tauri-plugin-single-instance = "2"
+tauri-plugin-notification = "2"
+tauri-plugin-autostart = "2"
+tauri-plugin-global-shortcut = "2"
+tauri-plugin-dialog = "2"
+tauri-plugin-opener = "2"

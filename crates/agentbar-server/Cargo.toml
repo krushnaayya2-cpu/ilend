@@ -1,0 +1,10 @@
+[package]
+name = "agentbar-server"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+agentbar-core = { path = "../agentbar-core" }
+serde_json = "1"
+tiny_http = "0.12"

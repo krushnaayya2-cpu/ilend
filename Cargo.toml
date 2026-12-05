@@ -1,6 +1,6 @@
 [workspace]
 resolver = "2"
-members = ["crates/agentbar-core", "crates/agentbar-hook"]
+members = ["crates/agentbar-core", "crates/agentbar-hook", "crates/agentbar-server", "src-tauri"]
 
 [workspace.package]
 version = "0.1.0"

@@ -3,3 +3,5 @@ node_modules/
 ui/dist/
 *.log
 .env
+src-tauri/binaries/
+src-tauri/gen/

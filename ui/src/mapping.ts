@@ -93,13 +93,19 @@ export function describeTool(tool: string, input: Record<string, unknown> = {}):
 }
 
 /** The full request, for "show full" on a permission card. */
+const VERBS: Record<string, string> = {
+  Reading: "Read", Editing: "Edit", Searching: "Search", Browsing: "Open", Using: "Use", Running: "Run", Working: "Work",
+};
+/** "Editing cart.ts" -> "Edit cart.ts" (the card reads "Claude Code wants to ..."). */
+const imperative = (text: string) => text.replace(/^(\w+)/, (w) => VERBS[w] ?? w);
+
 export function permissionDetail(tool: string, input: Record<string, unknown> = {}): { summary: string; full: string } {
   const full = tool === "Bash" || tool === "PowerShell" ? str(input.command)
     : input.file_path ? str(input.file_path)
     : input.url ? str(input.url)
     : JSON.stringify(input, null, 2);
   const d = describeTool(tool, input);
-  const summary = tool === "Bash" || tool === "PowerShell" ? `Run ${shorten(str(input.command), 60)}` : d.text;
+  const summary = tool === "Bash" || tool === "PowerShell" ? `Run ${shorten(str(input.command), 60)}` : imperative(d.text);
   return { summary, full };
 }
 

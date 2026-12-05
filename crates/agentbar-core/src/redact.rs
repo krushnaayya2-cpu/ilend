@@ -72,7 +72,7 @@ fn split_trailing(w: &str) -> (&str, &str) {
     (&w[..end], &w[end..])
 }
 
-fn is_secret_name(key: &str) -> bool {
+pub fn is_secret_name(key: &str) -> bool {
     ["password", "passwd", "pwd", "secret", "token", "api_key", "apikey", "api-key", "authorization",
      "access_key", "private_key", "client_secret"]
         .iter()
@@ -107,5 +107,41 @@ mod tests {
         for s in ["npm test", "Editing src/app.ts", "cargo build --release", "git commit -m \"Fix tokenizer\""] {
             assert_eq!(redact(s), s);
         }
+    }
+}
+
+/// Redact every string inside a JSON value, and hide values whose key looks secret
+/// (`"password": "…"`, `"api_key": "…"`).
+pub fn redact_json(v: &mut serde_json::Value) {
+    use serde_json::Value;
+    match v {
+        Value::String(s) => *s = redact(s),
+        Value::Array(items) => items.iter_mut().for_each(redact_json),
+        Value::Object(map) => {
+            for (k, val) in map.iter_mut() {
+                if val.is_string() && is_secret_name(&k.to_ascii_lowercase()) {
+                    *val = Value::String("[hidden]".into());
+                } else {
+                    redact_json(val);
+                }
+            }
+        }
+        _ => {}
+    }
+}
+
+#[cfg(test)]
+mod json_tests {
+    use super::*;
+    use serde_json::json;
+
+    #[test]
+    fn hides_secret_keys_and_nested_strings() {
+        let mut v = json!({"tool_input": {"command": "curl -H 'Authorization: Bearer abc123def456ghi789' x", "password": "p@ss",
+            "list": ["API_KEY=sk-1234567890abcdef1234"]}, "session_id": "s1"});
+        redact_json(&mut v);
+        let s = v.to_string();
+        assert!(!s.contains("abc123def456ghi789") && !s.contains("p@ss") && !s.contains("sk-1234567890abcdef1234"), "{s}");
+        assert_eq!(v["session_id"], "s1");
     }
 }
