@@ -1,0 +1,9 @@
+[package]
+name = "agentbar-hook"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+agentbar-core = { path = "../agentbar-core" }
+serde_json = "1"
